@@ -93,6 +93,12 @@
     <section class="lg:col-span-7 bg-form-pattern p-6 md:p-12 flex items-center justify-center">
       <div class="w-full max-w-xl">
         
+        <!-- Alerta de Sucesso -->
+        <div id="successAlert" class="hidden mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs">
+          <p class="font-bold">✅ Orçamento solicitado com sucesso!</p>
+          <p class="mt-1 text-emerald-700">Recebemos seus dados no sistema Solar Mais. Nossa equipe entrará em contato em breve.</p>
+        </div>
+
         <h3 class="text-lg font-bold text-slate-800">Solicite seu orçamento solar</h3>
         <p class="text-xs text-slate-400 mt-1 mb-6">
           Leva menos de 2 minutos. Todos os campos marcados com <span class="text-red-500 font-bold">*</span> são obrigatórios.
@@ -102,7 +108,7 @@
         <form id="leadForm" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST" class="space-y-4">
           
           <input type="hidden" name="oid" value="00Daj00001HWmzt">
-          <input type="hidden" name="retURL" value="https://www.google.com">
+          <input type="hidden" name="retURL" value="https://emanuel22br.github.io/Projeto-Solar-MAIS-V2/web-to-lead/?enviado=true">
           <input type="hidden" name="lead_source" value="Web">
           <input type="hidden" name="country_code" value="BR">
 
@@ -284,6 +290,12 @@
       const cabecalho = `[Tipo: ${tipoClienteSelecionado} | Serviço: ${servico}]`;
       descField.value = textoOriginal ? `${cabecalho}\n${textoOriginal}` : cabecalho;
     });
+
+    // Exibe mensagem de sucesso se a URL contiver '?enviado=true'
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('enviado') === 'true') {
+      document.getElementById('successAlert').classList.remove('hidden');
+    }
   </script>
 </body>
 </html>
